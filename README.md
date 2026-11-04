@@ -1,54 +1,43 @@
 # Analyseur de Complexité de Code
 
-> Projet Python — Analyse statique | L3 CMI Data Science, Université Paris Nanterre
+> Projet Python, analyse statique | Première version en groupe en L1 CMI, Université Paris Nanterre, reprise en 2026
 
-Outil d'**analyse statique de code source** en Python. Il calcule automatiquement trois métriques de qualité logicielle sur n'importe quel fichier C ou Python.
+Mesure trois choses, fonction par fonction, dans des fichiers Python et C : les lignes de code, la complexité cyclomatique et la profondeur d'imbrication. L'outil signale ensuite les fonctions qui dépassent un seuil.
 
-## Métriques calculées
+## Ce que la version 2 corrige
 
-| Métrique | Description |
-|----------|-------------|
-| **Complexité cyclomatique** | Nombre de chemins d'exécution indépendants (branches `if`, `while`, `for`…) |
-| **Profondeur de nidification** | Niveau maximal d'imbrication des blocs `{}` |
-| **Lignes de code effectives** | Lignes hors commentaires et lignes vides |
+La première version cherchait des mots dans le texte. Elle comptait donc aussi les « if » des commentaires et ceux inclus dans d'autres mots, et ne voyait aucune imbrication en Python.
 
-## Structure
-
-```
-analyseur-complexite/
-├── src/
-│   └── analyseur_complexite.py   # Script principal
-├── report/
-│   └── Rapport.pdf               # Rapport du projet
-└── README.md
-```
+- **Python :** analyse de l'arbre syntaxique avec le module `ast`.
+- **C :** retrait des commentaires et des chaînes, puis découpage du code en fonctions.
+- **Suggestions :** elles nomment la fonction et la ligne à revoir, au lieu d'un conseil identique pour tous les fichiers.
 
 ## Utilisation
 
 ```bash
-python src/analyseur_complexite.py
+python src/analyseur_complexite.py mon_programme.c mon_script.py
 ```
 
-Le script génère automatiquement un rapport `rapport_detaille_<fichier>.txt` pour chaque fichier analysé.
+## Tests
 
-## Exemple de sortie
-
-```
-Rapport d'analyse du fichier : mon_programme.c
-Nombre de lignes de code : 142
-Complexité cyclomatique  : 18
-Profondeur de nidification : 4
+```bash
+pip install pytest
+pytest tests/
 ```
 
-## Stack technique
+## Limites
 
-| Outil | Usage |
-|-------|-------|
-| Python 3 | Langage principal |
-| `re` | Parsing du code source par expressions régulières |
-| `os` | Gestion des fichiers |
+En C, le préprocesseur n'est pas exécuté, donc les macros ne sont pas analysées. Un bloc sans accolades ne compte pas dans la profondeur.
 
-## Auteur
+## Structure
 
-**Marwane El Bachir** — [LinkedIn](https://www.linkedin.com/in/marwane-el-bachir-400b8a389/)  
-L3 CMI Data Science — Université Paris Nanterre
+```
+src/analyseur_complexite.py   # Le programme
+tests/test_analyseur.py       # Les tests
+report/Rapport.pdf            # Le rapport de la première version
+```
+
+## Auteurs
+
+Première version : Marwane El Bachir, Lucas Moreira Dos Santos, Jade Khattab.
+Version 2 : Marwane El Bachir, avec l'aide d'une IA pour le code.
